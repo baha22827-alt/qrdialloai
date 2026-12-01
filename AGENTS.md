@@ -31,3 +31,4 @@ use the editor.
 # AGENTS
 
 - QR codes are generated fully in the browser with the `qrcode` package; no backend needed for generation.
+- QR codes are drawn as custom SVG from the `qrcode` module matrix (styles, frames, logo); PNG export rasterizes that SVG.
