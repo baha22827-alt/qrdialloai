@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DynamiquesRouteImport } from './routes/dynamiques'
+import { Route as ApiPublicQSlugRouteImport } from './routes/api/public/q/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DynamiquesRoute = DynamiquesRouteImport.update({
+  id: '/dynamiques',
+  path: '/dynamiques',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicQSlugRoute = ApiPublicQSlugRouteImport.update({
+  id: '/api/public/q/$slug',
+  path: '/api/public/q/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dynamiques': typeof DynamiquesRoute
+  '/api/public/q/$slug': typeof ApiPublicQSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dynamiques': typeof DynamiquesRoute
+  '/api/public/q/$slug': typeof ApiPublicQSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dynamiques': typeof DynamiquesRoute
+  '/api/public/q/$slug': typeof ApiPublicQSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/dynamiques' | '/api/public/q/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/dynamiques' | '/api/public/q/$slug'
+  id: '__root__' | '/' | '/dynamiques' | '/api/public/q/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DynamiquesRoute: typeof DynamiquesRoute
+  ApiPublicQSlugRoute: typeof ApiPublicQSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dynamiques': {
+      id: '/dynamiques'
+      path: '/dynamiques'
+      fullPath: '/dynamiques'
+      preLoaderRoute: typeof DynamiquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/q/$slug': {
+      id: '/api/public/q/$slug'
+      path: '/api/public/q/$slug'
+      fullPath: '/api/public/q/$slug'
+      preLoaderRoute: typeof ApiPublicQSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DynamiquesRoute: DynamiquesRoute,
+  ApiPublicQSlugRoute: ApiPublicQSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
