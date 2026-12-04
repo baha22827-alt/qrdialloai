@@ -83,12 +83,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "QRForge — Générateur de QR codes professionnels" },
       { name: "description", content: "Créez des QR codes personnalisés : couleurs, logo, export PNG et SVG." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "QRForge" },
       { property: "og:title", content: "QRForge — Générateur de QR codes professionnels" },
       { property: "og:description", content: "Créez des QR codes personnalisés : couleurs, logo, export PNG et SVG." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "fr_FR" },
+      { name: "language", content: "French" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@QRForge" },
+      { name: "twitter:creator", content: "@QRForge" },
     ],
     links: [
       {
@@ -106,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>
