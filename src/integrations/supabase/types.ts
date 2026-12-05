@@ -20,6 +20,7 @@ export type Database = {
           destination: string
           id: string
           name: string
+          scan_token: string
           scans: number
           slug: string
           updated_at: string
@@ -31,6 +32,7 @@ export type Database = {
           destination: string
           id?: string
           name?: string
+          scan_token?: string
           scans?: number
           slug?: string
           updated_at?: string
@@ -41,6 +43,7 @@ export type Database = {
           destination?: string
           id?: string
           name?: string
+          scan_token?: string
           scans?: number
           slug?: string
           updated_at?: string
@@ -54,6 +57,10 @@ export type Database = {
     }
     Functions: {
       register_scan: { Args: { p_slug: string }; Returns: string }
+      register_scan_secure: {
+        Args: { p_slug: string; p_token: string }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
