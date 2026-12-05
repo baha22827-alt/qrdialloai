@@ -32,3 +32,5 @@ use the editor.
 
 - QR codes are generated fully in the browser with the `qrcode` package; no backend needed for generation.
 - QR codes are drawn as custom SVG from the `qrcode` module matrix (styles, frames, logo); PNG export rasterizes that SVG.
+- Dynamic QR records are owner-scoped in Cloud; public redirects require a random per-QR capability, expose only the destination, and atomically count scan requests.
+- Dynamic QR exports use the canonical published origin, never the editor or localhost origin, so printed codes remain usable outside preview.

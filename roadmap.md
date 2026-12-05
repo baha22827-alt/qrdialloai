@@ -1,0 +1,2 @@
+- [x] Finish dynamic QR creation, editing, exports and account access.
+- [x] Verify signed-in creation, edits, exports, scan counting and deletion end-to-end.
