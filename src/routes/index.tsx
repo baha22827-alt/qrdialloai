@@ -4,11 +4,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Search, Bell, ChevronDown, ChevronUp, Home, QrCode, BarChart3, LayoutGrid, CreditCard, Settings, HelpCircle,
   Crown, ArrowRight, CheckCircle2, Link2, FileText, Wifi, MessageCircle, Phone, Mail, Grid2x2, Globe, Type,
-  Palette, ImageIcon, X, Zap, Eye, Smartphone, Download, Code2, Share2, ScanLine, TrendingUp, Star,
+  Palette, ImageIcon, X, Zap, Eye, Smartphone, Download, Code2, Share2, Star,
 } from "lucide-react";
 import heroImg from "@/assets/qr-hero-3d.jpg";
 import globeImg from "@/assets/green-globe.jpg";
 import avatarImg from "@/assets/avatar-user.jpg";
+import { QrStatistics } from '@/components/qr-statistics';
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -388,25 +389,7 @@ function Index() {
         </div>
 
         {/* Statistiques */}
-        <section className="rounded-3xl border border-border bg-linear-to-br from-card to-secondary p-5">
-          <div className="mb-4 flex items-center gap-2">
-            <BarChart3 className="h-6 w-6 text-primary" /><h2 className="text-lg font-bold">Vos statistiques</h2>
-            <button className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">Voir plus <ArrowRight className="h-4 w-4" /></button>
-          </div>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {[
-              { v: "12", l: "QR Codes", i: QrCode, c: "text-primary bg-primary/10" },
-              { v: "8.5K", l: "Scans", i: ScanLine, c: "text-info bg-info/10" },
-              { v: "+45%", l: "Croissance", i: TrendingUp, c: "text-violet bg-violet/10" },
-              { v: "Plan Pro", l: "Actif", i: Crown, c: "text-orange bg-orange/10" },
-            ].map((s) => (
-              <div key={s.l} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
-                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-xl ${s.c}`}><s.i className="h-8 w-8" /></span>
-                <div className="min-w-0"><div className="truncate text-xl font-bold">{s.v}</div><div className="text-sm text-muted-foreground">{s.l}</div></div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <QrStatistics />
       </div>
     </div>
   );

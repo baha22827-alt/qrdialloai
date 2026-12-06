@@ -1,2 +1,3 @@
 - [x] Finish dynamic QR creation, editing, exports and account access.
 - [x] Verify signed-in creation, edits, exports, scan counting and deletion end-to-end.
+- [x] Replace fictional homepage statistics with owner-scoped dynamic QR data and verify signed-in results.
