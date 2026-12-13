@@ -6,8 +6,12 @@ export const getRouter = () => {
   // One client per request: a module-level QueryClient leaks cached data between SSR requests.
   const queryClient = new QueryClient();
 
+  // GitHub Pages serves the app from a sub-path; Vite exposes it as BASE_URL ("/" elsewhere).
+  const basepath = import.meta.env.BASE_URL.replace(/\/+$/, "") || undefined;
+
   const router = createRouter({
     routeTree,
+    basepath,
     context: { queryClient },
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
