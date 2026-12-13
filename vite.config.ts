@@ -9,10 +9,16 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages only serves static files, from a repository sub-path. That build runs in SPA
+// mode under /qrdialloai/; every other build (Lovable hosting, local dev) keeps SSR at "/".
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
 export default defineConfig({
+  ...(isGitHubPages ? { vite: { base: "/qrdialloai/" } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(isGitHubPages ? { spa: { enabled: true } } : {}),
   },
 });
