@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { DialloBadge } from "../components/diallo-badge";
 import { InstallAppButton } from "../components/install-app-button";
+import { HideForeignBadges } from "../components/hide-foreign-badges";
 
 function NotFoundComponent() {
   return (
@@ -137,6 +138,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <HideForeignBadges />
       <DialloBadge />
       <InstallAppButton />
     </QueryClientProvider>
