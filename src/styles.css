@@ -179,3 +179,37 @@
   color: var(--google-foreground);
   border-color: var(--google-border);
 }
+
+
+/* Installed app: hide third-party badges (Lovable and similar injected marks). */
+@media (display-mode: standalone) {
+  #lovable-badge,
+  [id*="lovable-badge"],
+  [class*="lovable-badge"],
+  [data-lovable-badge],
+  lovable-badge,
+  [id*="gptengineer-badge"],
+  [class*="gptengineer-badge"],
+  [id*="gpt-engineer-badge"],
+  [class*="gpt-engineer-badge"],
+  gptengineer-badge,
+  gpt-engineer-badge,
+  iframe[src*="lovable.dev/badge"] {
+    display: none !important;
+  }
+}
+
+html[data-app-installed="true"] #lovable-badge,
+html[data-app-installed="true"] [id*="lovable-badge"],
+html[data-app-installed="true"] [class*="lovable-badge"],
+html[data-app-installed="true"] [data-lovable-badge],
+html[data-app-installed="true"] lovable-badge,
+html[data-app-installed="true"] [id*="gptengineer-badge"],
+html[data-app-installed="true"] [class*="gptengineer-badge"],
+html[data-app-installed="true"] [id*="gpt-engineer-badge"],
+html[data-app-installed="true"] [class*="gpt-engineer-badge"],
+html[data-app-installed="true"] gptengineer-badge,
+html[data-app-installed="true"] gpt-engineer-badge,
+html[data-app-installed="true"] iframe[src*="lovable.dev/badge"] {
+  display: none !important;
+}
